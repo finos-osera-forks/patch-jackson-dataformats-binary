@@ -1,7 +1,7 @@
 # Licensed under the Apache License, Version 2.0: https://www.apache.org/licenses/LICENSE-2.0
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.19.4.1-osera-00023
+release: 2.19.4.1-osera-00024
 baseline: v2.19.4+patch.baseline
 fixes:
   - cve: CVE-2026-18401
@@ -209,10 +209,19 @@ fixes:
       - com.fasterxml.jackson.core:jackson-core
       - com.fasterxml.jackson.jr:jackson-jr-all
     note: Carried from 2.19.4.1-backpatch-00021; ported onto 2.19.4; fixed at 2.19.4.1-backpatch-00021 (backpatch-jackson-core@36b04e7).
+  - cve: CVE-2026-68495
+    upstream_fix_url: https://github.com/FasterXML/jackson-dataformats-binary/pull/731
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-68495
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jackson-dataformats-binary/compare/1ce6aba~1...2774258
+    basis: adapted
+    artifacts:
+      - com.fasterxml.jackson.dataformat:jackson-dataformat-cbor
+    note: New in this release; ported onto 2.19.4; fixed at 2.19.4.1-backpatch-00024 (backpatch-jackson-dataformats-binary@1ce6aba..2774258).
 tests:
-  commit: bfc4a5c1a4bed9921d5e463aca2d3fd9d25b0939
-  command: none in this repository
-  runtime: none, no build or test ran for this release
-  report: carried, see the evidence of the release named in the note
+  commit: 43ab5b8ef7e45464df448d83d1a235e1f4f95f31
+  command: mvn -B -T1 -pl cbor,smile -am -Dmaven.test.failure.ignore=true clean test
+  runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
+  report: jackson-dataformat-cbor-2.19.4.1-osera-00024-tests.zip
+  report_sha256: a78f577f58f79cc27b0b0fd280b465d922c6f6d81f8270a6230c703dc403bda5
   result: pass
-  note: this release changes nothing in this repository, nothing ran here; its test provenance is jackson-2.19 2.19.4.1-osera-00023 in finos-osera-forks/patch-jackson-bom at v2.19.4.1-osera-00023, whose .osera/patch-evidence.yaml records the tests that ran
+  note: 483 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors.
