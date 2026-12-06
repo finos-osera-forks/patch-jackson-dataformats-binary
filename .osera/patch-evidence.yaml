@@ -1,7 +1,7 @@
 # Licensed under the Apache License, Version 2.0: https://www.apache.org/licenses/LICENSE-2.0
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.19.4.1-osera-00028
+release: 2.19.4.1-osera-00029
 baseline: v2.19.4+patch.baseline
 fixes:
   - cve: CVE-2026-18401
@@ -248,12 +248,11 @@ fixes:
     basis: adapted
     artifacts:
       - com.fasterxml.jackson.core:jackson-databind
-    note: New in this release; ported onto 2.19.4; fixed at 2.19.4.1-backpatch-00028 (backpatch-jackson-databind@ea888e5).
+    note: Carried from 2.19.4.1-backpatch-00028; ported onto 2.19.4; fixed at 2.19.4.1-backpatch-00028 (backpatch-jackson-databind@ea888e5).
 tests:
-  commit: f53bd58b815a2119f1cc2fc37468c65fc656adf8
+  commit: dcd1643e29d2ad65b1faf3ed23f23b510f653e99
   command: none in this repository
   runtime: none, no build or test ran for this release
-  report: jackson-databind-2.19.4.1-osera-00028-tests.zip
-  report_sha256: 1d76623d921cec871b86b9be4aee9e9e6d4cd82a59c217dd57c3296e30eea257
+  report: carried, see the evidence of the release named in the note
   result: pass
-  note: this release changes only the versions this repository pins, nothing ran here; its test provenance is CVE-2026-110879 carried by moderne-backpatch-alliance/backpatch-jackson-databind at v2.19.4.1-backpatch-00028, whose .backpatch/patch-evidence.yaml records the tests that ran
+  note: "this release is a tooling update, it carries no new fix, nothing ran here; its test provenance is tooling-2026-12-06-jackson-2.19: a tooling update of moderne-backpatch-alliance/backpatch-jackson-bom at v2.19.4.1-backpatch-00028, whose .backpatch/patch-evidence.yaml says what ran"
